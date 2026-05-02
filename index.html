@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Richieste DJ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎵 Richieste DJ</h1>
+      <p class="subtitle">Richiedi la tua canzone preferita</p>
+    </header>
+    
+    <!-- Form richiesta canzone -->
+    <div class="request-form">
+      <form id="request-form">
+        <div class="input-wrapper">
+          <input 
+            type="text" 
+            id="song-input" 
+            placeholder="Scrivi il titolo della canzone..." 
+            required
+            autocomplete="off"
+          >
+          <!-- Suggerimenti (opzionali, appaiono mentre scrivi) -->
+          <div id="suggestions" class="suggestions"></div>
+        </div>
+        <button type="submit" class="submit-btn">➕ Richiedi</button>
+      </form>
+    </div>
+
+    <!-- Lista richieste in coda (solo quelle già richieste) -->
+    <div class="queue-section">
+      <h2>🎶 Coda Richieste</h2>
+      <div id="queue-list"></div>
+    </div>
+  </div>
+
+  <script type="module" src="public.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Esegue il job ogni 3 giorni alle 10:00 UTC
+    - cron: '0 10 */3 * *'
+  workflow_dispatch: # Permette di avviarlo manualmente per testarlo
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        run: |
+          curl -f -X GET "${{ secrets.SUPABASE_URL }}/rest/v1/NOME_TUA_TABELLA?select=*&limit=1" \
+          -H "apikey: ${{ secrets.SUPABASE_KEY }}" \
+          -H "Authorization: Bearer ${{ secrets.SUPABASE_KEY }}"
